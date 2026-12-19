@@ -428,14 +428,28 @@
   const hooray = document.querySelector('[data-hunt="hooray"]');
   if (hooray) {
     let taps = 0, tapTimer = 0;
-    hooray.addEventListener('click', () => {
-      if (huntState.has('hooray')) return;
+    hooray.addEventListener('click', (event) => {
+      if (huntState.has('hooray')) return; // already found: behave like a normal sticker
+      // Until the moon is found, hooray is a tap counter, not a lightbox trigger,
+      // so the modal never swallows the 2nd/3rd tap.
+      event.preventDefault();
+      event.stopImmediatePropagation();
       taps += 1;
       clearTimeout(tapTimer);
       tapTimer = setTimeout(() => { taps = 0; }, 1600);
-      if (taps >= 3) { taps = 0; collect('hooray', null); }
-      else if (taps === 2) showToast('再点一下「好耶」…');
-    });
+      if (taps >= 3) {
+        taps = 0;
+        collect('hooray', null);
+        return;
+      }
+      if (taps === 1) showToast('再点两下「好耶」试试');
+      else showToast('再点一下「好耶」…');
+      // a tiny bounce so the tap feels registered
+      hooray.animate(
+        [{ transform: 'scale(1)' }, { transform: 'scale(.94)' }, { transform: 'scale(1)' }],
+        { duration: 260, easing: 'ease-out' }
+      );
+    }, true); // capture: run before the sticker lightbox handler
   }
   // sticker filter: cheer reveals one
   const cheerFilter = document.querySelector('.sticker-filter[data-filter="cheer"]');
