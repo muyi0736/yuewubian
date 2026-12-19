@@ -56,9 +56,12 @@ python -m http.server 8899
 - 表情包列表：`#sticker-grid` 里每个 `<a class="sticker">` 一项，改 `data-title`、`data-en` 与图片文件名。
 - 数据变化：小档案里的 98 / 494 / LV5 / 年度大会员为 2026-12-19 数据，可手动更新。
 
-## 还没有做的
+## 已部署
 
-- **未部署、未绑定域名**。`yuewubian.cn` 目前实名审核中、无 ICP 备案；如果部署在国内服务器，需要先完成备案。
-- 没有表单 / 评论 / 登录 / 后台 —— 个人展示页不需要这些。
+- **正式地址**：<https://yuewubian.cn/>（已启用 HTTPS；`http://` 和 `www.yuewubian.cn` 都会 301 到主域名）
+- **托管**：GitHub Pages，仓库 `muyi0736/yuewubian`
+- **阿里云 DNS**：`@` 四条 A 记录 → GitHub Pages（185.199.108–111.153）；`www` CNAME → `muyi0736.github.io`
+- **ICP 备案**：未做；GitHub Pages 在海外，因此不需要。以后若迁回国内节点，需要先完成备案。
+- 修改后提交到仓库的 `main` 分支，GitHub Pages 会自动重新发布。
 
 字体授权：Noto Serif SC、Noto Sans SC 使用 SIL Open Font License 1.1（`assets/fonts/LICENSE-Noto-OFL.txt`）。
