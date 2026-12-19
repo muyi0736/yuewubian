@@ -1542,3 +1542,223 @@ figure { margin: 0; }
   .hero-greet, .hero-title-wrap, .hero-en, .hero-lede, .hero-actions, .hero-art { animation: none !important; opacity: 1 !important; transform: none !important; }
   .float-sticker { animation: none !important; }
 }
+
+/* ==========================================================================
+   Study gallery · sticker filters · FAQ (content expansion)
+   ========================================================================== */
+
+.study {
+  background: linear-gradient(180deg, transparent 0%, rgba(10, 14, 40, .35) 50%, transparent 100%);
+}
+
+.study-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(22px, 5vw, 64px);
+  margin-bottom: clamp(30px, 4vw, 48px);
+}
+.study-head .section-title { flex: 1 1 480px; }
+.study-head .section-note { flex: 0 1 360px; padding-bottom: .42em; }
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr 1fr;
+  gap: clamp(12px, 1.5vw, 20px);
+}
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  margin: 0;
+  border-radius: clamp(18px, 2vw, 26px);
+  background: #10163a;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, .30);
+}
+.gallery-item.wide { grid-column: span 2; aspect-ratio: 2.04 / 1; }
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .8s var(--ease);
+}
+.gallery-item:hover img { transform: scale(1.035); }
+.gallery-cap {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding: clamp(38px, 4.4vw, 60px) clamp(14px, 1.8vw, 22px) clamp(12px, 1.5vw, 18px);
+  background: linear-gradient(to top, rgba(4, 6, 20, .82), rgba(4, 6, 20, .28) 55%, transparent);
+  pointer-events: none;
+}
+.gallery-cap b {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(1.05rem, 1.5vw, 1.4rem);
+  line-height: 1.3;
+  letter-spacing: .05em;
+  color: #fff;
+}
+.gallery-cap i {
+  display: block;
+  margin-top: 5px;
+  font-style: normal;
+  font-family: var(--mono);
+  font-size: .52rem;
+  letter-spacing: .18em;
+  color: rgba(255, 255, 255, .62);
+}
+.gallery-no {
+  flex: none;
+  font-family: var(--mono);
+  font-size: .56rem;
+  letter-spacing: .12em;
+  color: rgba(255, 255, 255, .62);
+}
+
+/* sticker filters */
+.sticker-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: clamp(18px, 2vw, 26px);
+}
+.sticker-filter {
+  padding: 8px 17px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-soft);
+  font-size: .8rem;
+  letter-spacing: .06em;
+  line-height: 1.5;
+  transition: background .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease), transform .3s var(--ease);
+}
+.sticker-filter:hover { border-color: var(--gold); color: var(--text); transform: translateY(-1px); }
+.sticker-filter[aria-pressed="true"] {
+  background: var(--cream);
+  border-color: var(--cream);
+  color: var(--on-cream);
+}
+.sticker-count {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: .62rem;
+  letter-spacing: .12em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.sticker-count b { color: var(--gold); font-weight: 400; }
+.sticker[hidden] { display: none !important; }
+
+/* FAQ */
+.faq { background: radial-gradient(900px 600px at 90% 0%, rgba(126, 116, 255, .08), transparent 60%); }
+.faq-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(22px, 5vw, 64px);
+  margin-bottom: clamp(26px, 3.6vw, 44px);
+}
+.faq-head .section-title { flex: 1 1 480px; }
+.faq-head .section-note { flex: 0 1 340px; padding-bottom: .42em; }
+
+.faq-list { border-top: 1px solid var(--line); }
+.faq-item { border-bottom: 1px solid var(--line); }
+.faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: clamp(18px, 2.1vw, 26px) 4px;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(1.12rem, 1.8vw, 1.5rem);
+  line-height: 1.5;
+  letter-spacing: .04em;
+  color: var(--text);
+  transition: color .3s var(--ease);
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary:hover { color: var(--periwinkle); }
+.faq-icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  color: var(--text-soft);
+  font-family: var(--sans);
+  font-size: 1.15rem;
+  font-weight: 400;
+  line-height: 1;
+  transition: transform .35s var(--ease), background .35s var(--ease), color .35s var(--ease), border-color .35s var(--ease);
+}
+.faq-item[open] .faq-icon {
+  transform: rotate(45deg);
+  background: var(--cream);
+  border-color: var(--cream);
+  color: var(--on-cream);
+}
+.faq-a {
+  max-width: 62em;
+  padding: 0 4px clamp(20px, 2.4vw, 30px);
+  font-size: .95rem;
+  line-height: 2;
+  color: var(--text-soft);
+}
+.faq-a p { margin: 0; }
+.faq-a a {
+  padding-bottom: 1px;
+  color: var(--gold);
+  border-bottom: 1px solid rgba(241, 222, 172, .35);
+  transition: border-color .3s var(--ease), color .3s var(--ease);
+}
+.faq-a a:hover { border-color: var(--gold); color: #fff4d9; }
+.faq-updated {
+  margin-top: 14px;
+  font-family: var(--mono);
+  font-size: .58rem;
+  line-height: 1.6;
+  letter-spacing: .18em;
+  color: var(--muted);
+  text-align: right;
+  text-transform: uppercase;
+}
+
+@media (max-width: 960px) {
+  .study-head .section-note, .faq-head .section-note { flex-basis: 100%; padding-bottom: 0; }
+}
+
+@media (max-width: 700px) {
+  .study-head, .faq-head { gap: 16px; margin-bottom: 28px; }
+  .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .gallery-item { border-radius: 16px; }
+  .gallery-item.wide { grid-column: span 2; aspect-ratio: 1.85 / 1; }
+  .gallery-cap { padding: 36px 12px 11px; }
+  .gallery-cap b { font-size: 1.02rem; }
+  .gallery-cap i { margin-top: 3px; font-size: .48rem; letter-spacing: .12em; }
+  .gallery-no { display: none; }
+
+  .sticker-filters { gap: 7px; margin-bottom: 20px; }
+  .sticker-filter { padding: 7px 13px; font-size: .76rem; }
+  .sticker-count { flex-basis: 100%; margin-left: 0; }
+
+  .faq-head .section-note { margin-top: 14px; }
+  .faq-item summary { gap: 14px; padding: 16px 2px; font-size: 1.08rem; }
+  .faq-icon { width: 30px; height: 30px; font-size: 1rem; }
+  .faq-a { padding: 0 2px 20px; font-size: .88rem; line-height: 1.9; }
+  .faq-updated { text-align: left; }
+}

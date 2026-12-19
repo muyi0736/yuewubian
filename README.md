@@ -24,7 +24,8 @@ python -m http.server 8899
 │  ├─ hero-*.webp          形象插画（桌面 2000/1280、手机 4:5 竖裁）
 │  ├─ logo-*.webp          月月的小头像（来自你给的第二张图）
 │  ├─ favicon.png / apple-touch-icon.png / og-cover.jpg
-│  ├─ stickers/            16 张表情包，每张有 480px 和 900px 两版
+│  ├─ stickers/            28 张表情包（5 个分类），每张有 480px 和 900px 两版
+│  ├─ gallery/             5 张月夜书房细节裁图（主视觉裁切）
 │  └─ fonts/               Noto Serif SC / Noto Sans SC 子集（OFL，见 LICENSE）
 └─ preview/                交付时的页面截图
 ```
@@ -35,7 +36,7 @@ python -m http.server 8899
   <https://space.bilibili.com/1028347085>  
   粉丝 98、关注 494、等级 LV5、年度大会员，签名「什么时候我才能做出来优质视频呀！！！」。数据读取于 2026-12-19，会随时间变化。
 - **QQ 群**：1021181385（页面上点击大号群号可复制）。
-- **图片**：主视觉来自你发的第一张图；头像/logo 来自第二张图；16 张表情包从 `表情库_单人双人版.zip` 的 `B_月月` 文件夹里挑选，都已压缩成 WebP。
+- **图片**：主视觉来自你发的第一张图；头像/logo 来自第二张图；28 张表情包从 `表情库_单人双人版.zip` 的 `B_月月` 文件夹里挑选，都已压缩成 WebP；`gallery/` 里的 5 张是主视觉的局部裁切。
 - **文案**：初版介绍文案，可以按月月本人或你的想法继续改。
 
 ## 已实现
@@ -43,8 +44,11 @@ python -m http.server 8899
 - 响应式：桌面、平板、手机（320px 起不横向溢出）
 - 星空、月牙、流星、滚动显隐、吸顶毛玻璃导航、当前栏目高亮
 - 手机端下拉菜单
-- 表情包点击放大（`<dialog>` 灯箱），支持 ← → 切换、Esc 关闭
-- 「随机抽一张月月」
+- 「月夜书房」细节画廊
+- 表情包分类筛选（全部 / 问候 / 卖萌 / 开心 / 日常 / 打气）
+- 表情包点击放大（`<dialog>` 灯箱），支持 ← → 切换、Esc 关闭；筛选后只在当前结果内循环
+- 「随机抽一张月月」（跟随当前筛选结果）
+- 月月小问答（`<details>` 折叠，无 JS 也可用）
 - 点击 QQ 群号复制 + toast 提示
 - 外链直达 B 站主页
 
@@ -53,15 +57,16 @@ python -m http.server 8899
 - 改文字：直接编辑 `index.html`；`<meta name="description">` 里也有站点描述。
 - 换图：把 `assets/` 里的同名文件替换掉即可（或改 `index.html` 里的路径）。
 - 改配色 / 字号：`assets/style.css` 顶部 `:root` 里的一组变量。
-- 表情包列表：`#sticker-grid` 里每个 `<a class="sticker">` 一项，改 `data-title`、`data-en` 与图片文件名。
-- 数据变化：小档案里的 98 / 494 / LV5 / 年度大会员为 2026-12-19 数据，可手动更新。
+- 表情包列表：`#sticker-grid` 里每个 `<a class="sticker">` 一项，改 `data-title`、`data-en`、`data-category` 与图片文件名；分类按钮在 `#sticker-grid` 上方。
+- 小问答：`#faq` 里的 `<details>` 一项一条；画廊在 `#study`。
+- 数据变化：小档案里的 98 / 494 / LV5 / 年度大会员为 2026-12-20 读取的数据，可手动更新。
 
 ## 已部署
 
 - **正式地址**：<https://yuewubian.cn/>（已启用 HTTPS；`http://` 和 `www.yuewubian.cn` 都会 301 到主域名）
 - **托管**：GitHub Pages，仓库 `muyi0736/yuewubian`
 - **阿里云 DNS**：`@` 四条 A 记录 → GitHub Pages（185.199.108–111.153）；`www` CNAME → `muyi0736.github.io`
-- **ICP 备案**：未做；GitHub Pages 在海外，因此不需要。以后若迁回国内节点，需要先完成备案。
+- **ICP 备案**：已提交腾讯云备案，等待审核中。备案通过后计划把域名切到 `49.232.19.163`（Ubuntu 26.04 + Nginx，站点已在 `/var/www/yuewubian` 就绪）。
 - 修改后提交到仓库的 `main` 分支，GitHub Pages 会自动重新发布。
 
 字体授权：Noto Serif SC、Noto Sans SC 使用 SIL Open Font License 1.1（`assets/fonts/LICENSE-Noto-OFL.txt`）。

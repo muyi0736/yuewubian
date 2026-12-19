@@ -80,7 +80,7 @@
         entry.target.classList.add('is-in');
         observer.unobserve(entry.target);
       });
-    }, { threshold: 0.08, rootMargin: '0px 0px -7% 0px' });
+    }, { threshold: 0.02, rootMargin: '0px 0px -7% 0px' });
     reveals.forEach((el) => io.observe(el));
   } else {
     reveals.forEach((el) => el.classList.add('is-in'));
@@ -89,7 +89,7 @@
   /* ---------- highlight the current nav item ---------- */
   const navLinks = Array.from(document.querySelectorAll('.site-nav a[href^="#"]'));
   const linkById = new Map(navLinks.map((a) => [a.getAttribute('href').slice(1), a]));
-  const sections = ['about', 'stickers', 'find']
+  const sections = ['about', 'study', 'stickers', 'faq', 'find']
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
@@ -108,24 +108,28 @@
     sections.forEach((s) => spy.observe(s));
   }
 
-  /* ---------- sticker lightbox ---------- */
+  /* ---------- sticker gallery: filters + lightbox ---------- */
   const stickers = Array.from(document.querySelectorAll('.sticker'));
+  const stickerFilters = Array.from(document.querySelectorAll('.sticker-filter'));
+  const stickerVisible = document.getElementById('sticker-visible');
   const dialog = document.getElementById('lightbox');
   const lbImg = document.getElementById('lightbox-img');
   const lbTitle = document.getElementById('lightbox-title');
   const lbEn = document.getElementById('lightbox-en');
   const lbCurrent = document.getElementById('lightbox-current');
+  const lbTotal = document.getElementById('lightbox-total');
   const lbClose = document.getElementById('lightbox-close');
   const lbPrev = document.getElementById('lightbox-prev');
   const lbNext = document.getElementById('lightbox-next');
+  let activeStickers = stickers.slice();
   let current = 0;
 
   const pad2 = (n) => String(n).padStart(2, '0');
 
   function paintSticker(index) {
-    if (!stickers.length) return;
-    current = (index + stickers.length) % stickers.length;
-    const el = stickers[current];
+    if (!activeStickers.length) return;
+    current = (index + activeStickers.length) % activeStickers.length;
+    const el = activeStickers[current];
     const slug = el.dataset.sticker;
     const title = el.dataset.title || el.querySelector('.sticker-name')?.textContent || '';
     const en = el.dataset.en || '';
@@ -134,6 +138,7 @@
     lbTitle.textContent = title;
     lbEn.textContent = en;
     lbCurrent.textContent = pad2(current + 1);
+    if (lbTotal) lbTotal.textContent = pad2(activeStickers.length);
   }
 
   function openLightbox(index) {
@@ -149,10 +154,23 @@
     if (dialog && dialog.open) dialog.close();
   }
 
+  function applyStickerFilter(filter) {
+    activeStickers = stickers.filter((el) => filter === 'all' || el.dataset.category === filter);
+    stickers.forEach((el) => { el.hidden = !activeStickers.includes(el); });
+    stickerFilters.forEach((btn) => {
+      btn.setAttribute('aria-pressed', String((btn.dataset.filter || 'all') === filter));
+    });
+    if (stickerVisible) stickerVisible.textContent = String(activeStickers.length);
+    if (dialog && dialog.open) closeLightbox();
+    current = 0;
+  }
+
   if (dialog && stickers.length) {
-    stickers.forEach((el, index) => {
+    stickers.forEach((el) => {
       el.addEventListener('click', (event) => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        const index = activeStickers.indexOf(el);
+        if (index < 0) return;
         event.preventDefault();
         openLightbox(index);
       });
@@ -177,13 +195,22 @@
     });
   }
 
+  if (stickerFilters.length) {
+    stickerFilters.forEach((btn) => {
+      btn.addEventListener('click', () => applyStickerFilter(btn.dataset.filter || 'all'));
+    });
+  }
+  if (stickerVisible) stickerVisible.textContent = String(stickers.length);
+  if (lbTotal) lbTotal.textContent = pad2(stickers.length);
+
   /* ---------- random sticker ---------- */
   const randomBtn = document.getElementById('random-sticker');
   if (randomBtn && stickers.length) {
     randomBtn.addEventListener('click', () => {
-      let index = Math.floor(Math.random() * stickers.length);
-      if (stickers.length > 1 && dialog && dialog.open && index === current) {
-        index = (index + 1) % stickers.length;
+      if (!activeStickers.length) return;
+      let index = Math.floor(Math.random() * activeStickers.length);
+      if (activeStickers.length > 1 && dialog && dialog.open && index === current) {
+        index = (index + 1) % activeStickers.length;
       }
       openLightbox(index);
     });
