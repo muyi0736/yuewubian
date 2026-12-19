@@ -40,6 +40,10 @@
     </nav>
     <div class="header-actions">
       <a class="header-bili" href="https://space.bilibili.com/1028347085" target="_blank" rel="noopener noreferrer">B 站 <span aria-hidden="true">↗</span></a>
+      <div class="moon-hunt" id="moon-hunt" aria-label="月亮碎片收集进度" title="月亮碎片：在这间小屋里找找看">
+        <span class="moon-hunt-icon" aria-hidden="true">☾</span>
+        <span class="moon-hunt-count"><b id="moon-found">0</b><span aria-hidden="true">/</span>7</span>
+      </div>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="打开导航菜单">
         <span></span><span></span>
       </button>
@@ -52,7 +56,7 @@
 <!-- ================= HERO ================= -->
 <section class="hero" id="top" aria-labelledby="hero-title">
   <div class="sky" aria-hidden="true">
-    <div id="stars"></div>
+    <div id="stars" data-parallax="0.18"></div>
     <i class="shooting-star shoot-a"></i>
     <i class="shooting-star shoot-b"></i>
     <svg class="moon-crescent" viewBox="0 0 400 400" aria-hidden="true">
@@ -66,19 +70,43 @@
     </svg>
   </div>
 
-  <div class="hero-inner wrap">
-    <p class="hero-greet"><span aria-hidden="true">✦</span> 你好，我是月月 <span aria-hidden="true">✦</span></p>
-    <div class="hero-title-wrap">
-      <span class="sparkle sp-1" aria-hidden="true">✦</span>
-      <span class="sparkle sp-2" aria-hidden="true">✦</span>
-      <span class="sparkle sp-3" aria-hidden="true">·</span>
-      <h1 class="hero-title" id="hero-title">月无边</h1>
+  <div class="hero-scene">
+    <div class="door-stage" id="door-stage">
+      <div class="door-room" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 700px)" srcset="assets/hero-mobile.webp">
+          <img src="assets/hero-1280.webp" width="2730" height="1536" alt="">
+        </picture>
+      </div>
+      <div class="door-glow" aria-hidden="true"></div>
+      <div class="door-frame" aria-hidden="true">
+        <i class="door-panel door-left"></i>
+        <i class="door-panel door-right"></i>
+        <i class="door-knob knob-left"></i>
+        <i class="door-knob knob-right"></i>
+        <i class="door-star d-star-1">✦</i>
+        <i class="door-star d-star-2">✦</i>
+        <i class="door-moon">☾</i>
+      </div>
+      <button class="door-open" id="door-open" type="button" aria-label="推开门，走进月月的书房">
+        <span class="door-open-text">推门</span>
+        <span class="door-open-sub" aria-hidden="true">PUSH THE DOOR</span>
+      </button>
     </div>
-    <p class="hero-en">YUE WU BIAN <span aria-hidden="true">·</span> PERSONAL SITE</p>
-    <p class="hero-lede">一个正在努力做出<strong>优质视频</strong>的人，<br>也是这片星月小天地的主人。</p>
-    <div class="hero-actions">
-      <a class="btn btn-cream" href="#about">认识一下月月 <span class="btn-arrow" aria-hidden="true">↓</span></a>
-      <a class="btn btn-line" href="https://space.bilibili.com/1028347085" target="_blank" rel="noopener noreferrer">去 B 站看看 <span aria-hidden="true">↗</span></a>
+    <div class="hero-inner wrap">
+      <p class="hero-greet"><span aria-hidden="true">✦</span> 你好，我是月月 <span aria-hidden="true">✦</span></p>
+      <div class="hero-title-wrap">
+        <span class="sparkle sp-1" aria-hidden="true">✦</span>
+        <span class="sparkle sp-2" aria-hidden="true">✦</span>
+        <span class="sparkle sp-3" aria-hidden="true">·</span>
+        <h1 class="hero-title" id="hero-title">月无边</h1>
+      </div>
+      <p class="hero-en">YUE WU BIAN <span aria-hidden="true">·</span> PERSONAL SITE</p>
+      <p class="hero-lede">一个正在努力做出<strong>优质视频</strong>的人，<br>也是这片星月小天地的主人。</p>
+      <div class="hero-actions">
+        <a class="btn btn-cream" href="#about">认识一下月月 <span class="btn-arrow" aria-hidden="true">↓</span></a>
+        <a class="btn btn-line" href="https://space.bilibili.com/1028347085" target="_blank" rel="noopener noreferrer">去 B 站看看 <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
   </div>
 
@@ -90,6 +118,7 @@
         <img src="assets/hero-2000.webp" width="2730" height="1536" alt="月月的形象插画：蓝发魔女装少女坐在星月书房里，怀里抱着白色兔子玩偶，身旁是书架、月亮与星星。" fetchpriority="high">
       </picture>
       <div class="art-shade" aria-hidden="true"></div>
+      <button class="fragment fragment-door" type="button" data-fragment="door" aria-label="拾起一颗月亮碎片" hidden><span aria-hidden="true">☾</span></button>
       <figcaption class="art-cap art-cap-tl"><span class="cap-dot" aria-hidden="true"></span>月月的星月书房</figcaption>
       <div class="art-cap art-cap-br" aria-hidden="true">NO. 01 — YUEYUE</div>
     </div>
@@ -99,7 +128,8 @@
 
   <a class="scroll-hint" href="#about" aria-label="向下滚动，认识月月">
     <span class="scroll-line" aria-hidden="true"></span>
-    <span>向下认识月月</span>
+    <span class="scroll-lantern" aria-hidden="true"></span>
+    <span>提着灯，往下走走</span>
   </a>
 </section>
 
@@ -144,8 +174,8 @@
             <span class="profile-seal" aria-hidden="true">☾</span>
           </div>
           <dl class="profile-stats">
-            <div><dt>B 站粉丝</dt><dd>98</dd></div>
-            <div><dt>关注</dt><dd>494</dd></div>
+            <div><dt>B 站粉丝</dt><dd data-count="98">0</dd></div>
+            <div><dt>关注</dt><dd data-count="494">0</dd></div>
             <div><dt>等级</dt><dd class="stat-lv">LV5</dd></div>
           </dl>
           <ul class="profile-info">
@@ -180,26 +210,46 @@
       <p class="section-note">从主视觉里裁下的五个小角落：星象仪、月亮挂饰、窗边的月、怀里的白兔，还有一桌月夜茶点。</p>
     </div>
     <div class="gallery-grid reveal">
-      <figure class="gallery-item wide">
-        <img src="assets/gallery/study-wide.webp" width="1060" height="520" alt="星月书房一角：黄铜星象仪立在旧书架上，旁边垂着月亮挂饰与星星串。" loading="lazy" decoding="async">
-        <figcaption class="gallery-cap"><span><b>星象仪与月亮挂饰</b><i>THE CELESTIAL CORNER</i></span><span class="gallery-no" aria-hidden="true">01</span></figcaption>
-      </figure>
-      <figure class="gallery-item">
-        <img src="assets/gallery/moon-window.webp" width="560" height="560" alt="拱形窗外的一弯月亮，窗边是一排月相与星星。" loading="lazy" decoding="async">
-        <figcaption class="gallery-cap"><span><b>窗边的月亮</b><i>MOON WINDOW</i></span><span class="gallery-no" aria-hidden="true">02</span></figcaption>
-      </figure>
-      <figure class="gallery-item">
-        <img src="assets/gallery/moon-charm.webp" width="560" height="560" alt="一串垂下来的月亮挂饰，周围缀着星星和蝴蝶结。" loading="lazy" decoding="async">
-        <figcaption class="gallery-cap"><span><b>月亮挂饰</b><i>MOON CHARM</i></span><span class="gallery-no" aria-hidden="true">03</span></figcaption>
-      </figure>
-      <figure class="gallery-item">
-        <img src="assets/gallery/little-rabbit.webp" width="560" height="560" alt="怀里的白色小兔玩偶，耳朵上有一个月亮图案。" loading="lazy" decoding="async">
-        <figcaption class="gallery-cap"><span><b>怀里的白兔</b><i>LITTLE RABBIT</i></span><span class="gallery-no" aria-hidden="true">04</span></figcaption>
-      </figure>
-      <figure class="gallery-item">
-        <img src="assets/gallery/tea-table.webp" width="560" height="560" alt="月夜书房的茶桌：白瓷茶壶、茶杯与一盘莓果。" loading="lazy" decoding="async">
-        <figcaption class="gallery-cap"><span><b>月夜茶点</b><i>MOONLIGHT TEA</i></span><span class="gallery-no" aria-hidden="true">05</span></figcaption>
-      </figure>
+      <button class="gallery-item flip-card wide" type="button" data-flip data-fragment-spot="globe" aria-label="翻过来看这间屋里的小故事：星象仪与月亮挂饰">
+        <span class="flip-face flip-front">
+          <img src="assets/gallery/study-wide.webp" width="1060" height="520" alt="星月书房一角：黄铜星象仪立在旧书架上，旁边垂着月亮挂饰与星星串。" loading="lazy" decoding="async">
+          <span class="gallery-cap"><span><b>星象仪与月亮挂饰</b><i>THE CELESTIAL CORNER</i></span><span class="gallery-no" aria-hidden="true">01</span></span>
+          <span class="flip-hint" aria-hidden="true">翻一翻 ↻</span>
+        </span>
+        <span class="flip-face flip-back"><span class="flip-back-mark" aria-hidden="true">☾</span><span class="flip-back-text">月月会转动星象仪来找灵感，转着转着，就忘了原本要找什么。</span><button class="fragment fragment-globe" type="button" data-fragment="globe" aria-label="从星象仪里拾起一颗月亮碎片">☾</button><span class="flip-hint" aria-hidden="true">再翻回去 ↺</span></span>
+      </button>
+      <button class="gallery-item flip-card" type="button" data-flip aria-label="翻过来看这间屋里的小故事：窗边的月亮">
+        <span class="flip-face flip-front">
+          <img src="assets/gallery/moon-window.webp" width="560" height="560" alt="拱形窗外的一弯月亮，窗边是一排月相与星星。" loading="lazy" decoding="async">
+          <span class="gallery-cap"><span><b>窗边的月亮</b><i>MOON WINDOW</i></span><span class="gallery-no" aria-hidden="true">02</span></span>
+          <span class="flip-hint" aria-hidden="true">翻一翻 ↻</span>
+        </span>
+        <span class="flip-face flip-back"><span class="flip-back-mark" aria-hidden="true">☾</span><span class="flip-back-text">窗外的月亮每晚都不一样，月相排成一排，像一小段日历。</span><span class="flip-hint" aria-hidden="true">再翻回去 ↺</span></span>
+      </button>
+      <button class="gallery-item flip-card" type="button" data-flip aria-label="翻过来看这间屋里的小故事：月亮挂饰">
+        <span class="flip-face flip-front">
+          <img src="assets/gallery/moon-charm.webp" width="560" height="560" alt="一串垂下来的月亮挂饰，周围缀着星星和蝴蝶结。" loading="lazy" decoding="async">
+          <span class="gallery-cap"><span><b>月亮挂饰</b><i>MOON CHARM</i></span><span class="gallery-no" aria-hidden="true">03</span></span>
+          <span class="flip-hint" aria-hidden="true">翻一翻 ↻</span>
+        </span>
+        <span class="flip-face flip-back"><span class="flip-back-mark" aria-hidden="true">☾</span><span class="flip-back-text">这串月亮挂饰会随风轻轻晃，发出很小很小的铃声。</span><span class="flip-hint" aria-hidden="true">再翻回去 ↺</span></span>
+      </button>
+      <button class="gallery-item flip-card" type="button" data-flip aria-label="翻过来看这间屋里的小故事：怀里的白兔">
+        <span class="flip-face flip-front">
+          <img src="assets/gallery/little-rabbit.webp" width="560" height="560" alt="怀里的白色小兔玩偶，耳朵上有一个月亮图案。" loading="lazy" decoding="async">
+          <span class="gallery-cap"><span><b>怀里的白兔</b><i>LITTLE RABBIT</i></span><span class="gallery-no" aria-hidden="true">04</span></span>
+          <span class="flip-hint" aria-hidden="true">翻一翻 ↻</span>
+        </span>
+        <span class="flip-face flip-back"><span class="flip-back-mark" aria-hidden="true">☾</span><span class="flip-back-text">白兔的名字没人知道，但它总在月月怀里，耳朵上贴着一个月亮。</span><span class="flip-hint" aria-hidden="true">再翻回去 ↺</span></span>
+      </button>
+      <button class="gallery-item flip-card" type="button" data-flip aria-label="翻过来看这间屋里的小故事：月夜茶点">
+        <span class="flip-face flip-front">
+          <img src="assets/gallery/tea-table.webp" width="560" height="560" alt="月夜书房的茶桌：白瓷茶壶、茶杯与一盘莓果。" loading="lazy" decoding="async">
+          <span class="gallery-cap"><span><b>月夜茶点</b><i>MOONLIGHT TEA</i></span><span class="gallery-no" aria-hidden="true">05</span></span>
+          <span class="flip-hint" aria-hidden="true">翻一翻 ↻</span>
+        </span>
+        <span class="flip-face flip-back"><span class="flip-back-mark" aria-hidden="true">☾</span><span class="flip-back-text">茶壶里永远有热茶，莓果是给来访的客人准备的。</span><span class="flip-hint" aria-hidden="true">再翻回去 ↺</span></span>
+      </button>
     </div>
   </div>
 </section>
@@ -235,7 +285,7 @@
         <span class="sticker-media"><img src="assets/stickers/night-sm.webp" width="480" height="480" alt="月月表情包：晚安" loading="lazy" decoding="async"></span>
         <span class="sticker-meta"><span class="sticker-name">晚安</span><span class="sticker-no">02</span></span>
       </a>
-      <a class="sticker" href="assets/stickers/hooray-lg.webp" data-sticker="hooray" data-title="好耶" data-en="HOORAY" data-category="happy" aria-label="放大查看表情包：好耶">
+      <a class="sticker" href="assets/stickers/hooray-lg.webp" data-sticker="hooray" data-title="好耶" data-en="HOORAY" data-category="happy" data-hunt="hooray" aria-label="放大查看表情包：好耶">
         <span class="sticker-media"><img src="assets/stickers/hooray-sm.webp" width="480" height="480" alt="月月表情包：好耶" loading="lazy" decoding="async"></span>
         <span class="sticker-meta"><span class="sticker-name">好耶</span><span class="sticker-no">03</span></span>
       </a>
@@ -342,7 +392,7 @@
     </div>
 
     <div class="stickers-foot reveal">
-      <button class="btn btn-line btn-random" id="random-sticker" type="button">随机抽一张月月 <span aria-hidden="true">✦</span></button>
+      <button class="btn btn-line btn-random" id="random-sticker" type="button">按住，摇一摇月月 <span aria-hidden="true">✦</span></button>
       <p>还有更多表情包，在群里等你。</p>
     </div>
   </div>
@@ -382,7 +432,7 @@
       </details>
       <details class="faq-item" name="yueyue-faq">
         <summary><span>这个小站是谁做的？</span><span class="faq-icon" aria-hidden="true">+</span></summary>
-        <div class="faq-a"><p>一个喜欢月月的人做的小站，会慢慢更新。</p></div>
+        <div class="faq-a"><p>一个喜欢月月的人做的小站，会慢慢更新。 <button class="fragment fragment-inline" type="button" data-fragment="faq" aria-label="拾起一颗月亮碎片">☾</button></p></div>
       </details>
     </div>
     <p class="faq-updated reveal">最后更新 · 2026.12.20</p>
@@ -446,10 +496,11 @@
         <a href="#find">找到月月</a>
       </nav>
     </div>
-    <p class="footer-wish">愿月光落在你身上，<br>也落在你正在做的事情上。</p>
+    <p class="footer-wish" id="footer-wish">愿<button class="wish-moonlight" type="button" data-fragment="wish" aria-label="接住这缕月光">月光</button>落在你身上，<br>也落在你正在做的事情上。<span class="wish-beam" aria-hidden="true"></span></p>
     <div class="footer-bottom">
       <span>© 2026 月无边 · MADE WITH ♡ FOR 月月</span>
       <a class="to-top" href="#top">回到顶部 <span aria-hidden="true">↑</span></a>
+      <button class="hunt-reset" type="button" id="hunt-reset" hidden>重新找一遍月亮</button>
     </div>
   </div>
 </footer>
@@ -471,6 +522,17 @@
   </div>
 </dialog>
 
+<canvas class="stardust" id="stardust" aria-hidden="true"></canvas>
+<div class="fullmoon" id="fullmoon" role="dialog" aria-modal="true" aria-labelledby="fullmoon-title" hidden>
+  <div class="fullmoon-card">
+    <button class="fullmoon-close" id="fullmoon-close" type="button" aria-label="关闭">×</button>
+    <span class="fullmoon-disc" aria-hidden="true"></span>
+    <img class="fullmoon-sticker" src="assets/stickers/bunny-lg.webp" width="542" height="543" alt="月月抱着白兔的隐藏表情包">
+    <p class="fullmoon-kicker">FULL MOON · 7 / 7</p>
+    <h3 id="fullmoon-title">你找到了月月藏起来的所有月亮</h3>
+    <p class="fullmoon-text">满月的时候，书房会亮一下。这张抱白兔，只给找齐的人。</p>
+  </div>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
 <script src="assets/app.js" defer></script>
